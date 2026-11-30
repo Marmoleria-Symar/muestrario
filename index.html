@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Muestrario de mármoles, granitos y superficies de SYMAR Marmolería, San Salvador de Jujuy.">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Muestrario SYMAR</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: single column "ficha" per material (hash route), grid index otherwise; navy like the printed QR labels, red from the logo. */
+:root {
+  --bg: #f6f6f3;
+  --surface: #ffffff;
+  --ink: #1d2433;
+  --muted: #5d6576;
+  --navy: #26396f;
+  --navy-soft: #e4e8f2;
+  --red: #c8372d;
+  --line: #dcdfe6;
+  --display: "Bitter", Georgia, "Times New Roman", serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12151c; --surface: #1a1f29; --ink: #e9ecf2; --muted: #a2a9b8;
+    --navy: #9db3ee; --navy-soft: #232c40; --red: #ef6b5f; --line: #2c3342; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12151c; --surface: #1a1f29; --ink: #e9ecf2; --muted: #a2a9b8;
+  --navy: #9db3ee; --navy-soft: #232c40; --red: #ef6b5f; --line: #2c3342; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 1080px; margin: 0 auto; padding-block: 20px 48px; display: flex; flex-direction: column; gap: 28px; }
+header.brand { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-bottom: 2px solid var(--navy); padding-bottom: 14px; }
+.logo { display: flex; align-items: center; gap: 12px; color: var(--navy); text-decoration: none; }
+.logo svg { width: 42px; height: 42px; flex: none; }
+.logo b { font-family: var(--display); font-weight: 800; font-size: 1.45rem; letter-spacing: .02em; display: block; line-height: 1.1; }
+.logo small { display: block; font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+.all-link { font-weight: 600; color: var(--navy); text-decoration: none; font-size: .95rem; padding: 8px 14px; border: 1.5px solid var(--navy); border-radius: 999px; }
+.all-link:hover, .all-link:focus-visible { background: var(--navy); color: var(--bg); outline: none; }
+
+/* ficha */
+.eyebrow { font-size: .78rem; letter-spacing: .16em; text-transform: uppercase; color: var(--red); font-weight: 600; }
+h1 { font-family: var(--display); font-weight: 800; color: var(--navy); font-size: clamp(2rem, 6vw, 3.3rem); line-height: 1.05; margin: 4px 0 0; text-wrap: balance; }
+.photos { display: grid; grid-template-columns: 1fr 1.35fr; gap: 18px; }
+figure { margin: 0; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.ph { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; aspect-ratio: 4 / 3; cursor: zoom-in; padding: 0; display: block; width: 100%; }
+.ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ph:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
+figcaption { display: flex; flex-direction: column; gap: 2px; }
+figcaption strong { font-family: var(--display); font-weight: 700; color: var(--ink); font-size: 1.05rem; }
+figcaption span { font-size: .85rem; color: var(--muted); }
+.notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.note { background: var(--navy-soft); border-radius: 6px; padding: 14px 16px; font-size: .92rem; }
+.note b { display: block; color: var(--navy); font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 4px; }
+.pager { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.pager a { color: var(--navy); text-decoration: none; font-weight: 600; max-width: 48%; }
+.pager a:hover, .pager a:focus-visible { text-decoration: underline; }
+.pager a.next { margin-left: auto; text-align: right; }
+
+/* índice */
+.intro { max-width: 62ch; color: var(--muted); margin: 0; }
+section.cat { display: flex; flex-direction: column; gap: 14px; }
+h2 { font-family: var(--display); color: var(--navy); font-size: 1.5rem; margin: 0; display: flex; align-items: baseline; gap: 10px; }
+h2 small { font-family: var(--body); font-size: .85rem; color: var(--muted); font-weight: 500; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
+.card { text-decoration: none; color: var(--ink); display: flex; flex-direction: column; gap: 6px; }
+.card img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 5px; border: 1px solid var(--line); background: var(--surface); }
+.card span { font-size: .88rem; font-weight: 500; line-height: 1.3; }
+.card:hover span, .card:focus-visible span { color: var(--navy); text-decoration: underline; }
+.card:focus-visible { outline: none; }
+.card:focus-visible img { outline: 3px solid var(--navy); outline-offset: 2px; }
+
+footer { border-top: 1px solid var(--line); padding-top: 16px; font-size: .88rem; color: var(--muted); display: flex; flex-direction: column; gap: 4px; }
+footer b { color: var(--ink); }
+.wa { user-select: all; font-variant-numeric: tabular-nums; color: var(--ink); font-weight: 600; }
+
+/* visor */
+dialog { border: 0; padding: 0; background: transparent; max-width: 100vw; max-height: 100vh; }
+dialog::backdrop { background: rgba(8, 10, 16, .88); }
+dialog img { max-width: 94vw; max-height: 88vh; display: block; border-radius: 4px; }
+dialog button { position: fixed; top: calc(12px + env(safe-area-inset-top, 0px)); right: calc(12px + env(safe-area-inset-right, 0px)); font: 600 1rem var(--body); background: #fff; color: #1d2433; border: 0; border-radius: 999px; padding: 8px 16px; cursor: pointer; }
+
+@media (max-width: 720px) {
+  .photos { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ficha { animation: rise .35s ease-out both; }
+  @keyframes rise { from { transform: translateY(8px); opacity: .6; } to { transform: none; opacity: 1; } }
+}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <header class="brand">
+    <a class="logo" href="#" aria-label="SYMAR Marmolería, ver todos los materiales">
+      <svg viewBox="0 0 42 42" aria-hidden="true"><rect x="2" y="4" width="17" height="15" fill="#26396f"/><rect x="2" y="23" width="17" height="15" fill="#26396f"/><rect x="23" y="4" width="17" height="15" fill="#26396f"/><rect x="23" y="23" width="17" height="15" fill="#26396f"/><path d="M27 2 L12 18 L28 22 L14 40" fill="none" stroke="#c8372d" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/></svg>
+      <span><b>SYMAR</b><small>Marmolería · Diseños que perduran</small></span>
+    </a>
+    <a class="all-link" id="allLink" href="#" hidden>Ver todos los materiales</a>
+  </header>
+
+  <main id="view"></main>
+
+  <footer>
+    <span><b>SYMAR Marmolería</b> · Las Heras 1084 · San Salvador de Jujuy</span>
+    <span>WhatsApp: <span class="wa">+54 388 433-0369</span></span>
+  </footer>
+</div>
+
+<dialog id="viewer" aria-label="Foto ampliada"><button type="button" id="closeViewer">Cerrar</button><img id="viewerImg" alt=""></dialog>
+
+<script>
+const MATS = [{"id": "travertino-lustrado", "n": "Mármol Travertino Lustrado", "c": "Mármoles", "k": "sim"}, {"id": "beige-nilo", "n": "Mármol Beige Nilo", "c": "Mármoles", "k": "sim"}, {"id": "blanco-turco", "n": "Mármol Blanco Turco E.", "c": "Mármoles", "k": "sim"}, {"id": "new-beige", "n": "Mármol New Beige Esp.", "c": "Mármoles", "k": "sim"}, {"id": "crema-marfil", "n": "Mármol Crema Marfil Dorado", "c": "Mármoles", "k": "sim"}, {"id": "carrara-d", "n": "Mármol de Carrara \"D\"", "c": "Mármoles", "k": "sim"}, {"id": "carrara-cd", "n": "Mármol de Carrara \"CD\"", "c": "Mármoles", "k": "foto"}, {"id": "travertino-silver-black", "n": "Mármol Trav. Silver Black", "c": "Mármoles", "k": "foto"}, {"id": "new-botticcino", "n": "Mármol New Botticcino", "c": "Mármoles", "k": "sim"}, {"id": "negro-marquina", "n": "Mármol Negro Marquina", "c": "Mármoles", "k": "sim"}, {"id": "marron-emperador", "n": "Mármol Marrón Emperador", "c": "Mármoles", "k": "foto"}, {"id": "rosso-verona", "n": "Mármol Rosso Verona", "c": "Mármoles", "k": "sim"}, {"id": "rosso-alicante", "n": "Mármol Rosso Alicante", "c": "Mármoles", "k": "sim"}, {"id": "verde-guatemala", "n": "Mármol Verde Guatemala", "c": "Mármoles", "k": "sim"}, {"id": "verde-bosque", "n": "Mármol Verde Bosque", "c": "Mármoles", "k": "sim"}, {"id": "marron-bosque", "n": "Mármol Marrón Bosque", "c": "Mármoles", "k": "sim"}, {"id": "gris-mara", "n": "Granito Gris Mara", "c": "Granitos", "k": "sim"}, {"id": "gris-perla", "n": "Granito Gris Perla", "c": "Granitos", "k": "sim"}, {"id": "rosa-siena", "n": "Granito Rosa Siena", "c": "Granitos", "k": "sim"}, {"id": "rojo-principe", "n": "Granito Rojo Príncipe", "c": "Granitos", "k": "sim"}, {"id": "rosa-de-salto", "n": "Granito Rosa de Salto", "c": "Granitos", "k": "sim"}, {"id": "boreal-extra", "n": "Granito Boreal Extra", "c": "Granitos", "k": "sim"}, {"id": "rojo-dragon", "n": "Granito Rojo Dragón", "c": "Granitos", "k": "sim"}, {"id": "sierra-chica-rojo", "n": "Granito Sierra Chica Rojo", "c": "Granitos", "k": "sim"}, {"id": "verde-ubatuba", "n": "Granito Verde Ubatuba", "c": "Granitos", "k": "foto"}, {"id": "negro-brasil-standar", "n": "Granito Negro Brasil Standar", "c": "Granitos", "k": "sim"}, {"id": "negro-brasil-extra", "n": "Granito Negro Brasil Extra", "c": "Granitos", "k": "sim"}, {"id": "negro-brasil-leather", "n": "Granito Negro Brasil Leather", "c": "Granitos", "k": "sim"}, {"id": "via-lactea", "n": "Granito Vía Láctea", "c": "Granitos", "k": "foto"}, {"id": "amarillo-brasil", "n": "Granito Amarillo Brasil", "c": "Granitos", "k": "sim"}, {"id": "blanco-kashmir", "n": "Granito Blanco Kashmir", "c": "Granitos", "k": "sim"}, {"id": "blanco-dallas", "n": "Granito Blanco Dallas", "c": "Granitos", "k": "sim"}, {"id": "verde-san-francisco", "n": "Granito Verde San Francisco", "c": "Granitos", "k": "sim"}, {"id": "coffee-brown", "n": "Granito Coffee Brown", "c": "Granitos", "k": "foto"}, {"id": "negro-zulu", "n": "Granito Negro Zulu", "c": "Granitos", "k": "sim"}, {"id": "lundhs-royal", "n": "Granito Nat. Lundhs Royal", "c": "Granitos", "k": "sim"}, {"id": "purestone-blanco-paloma", "n": "Purestone Blanco Paloma", "c": "Superficies", "k": "sim"}, {"id": "purestone-blanco-icon", "n": "Purestone Blanco Icon", "c": "Superficies", "k": "sim"}, {"id": "purestone-gris-concrette", "n": "Purestone Gris Concrette", "c": "Superficies", "k": "sim"}, {"id": "pureprisma-macchia-vecchia", "n": "Pureprisma Macchia Vecchia 12 mm", "c": "Superficies", "k": "sim"}, {"id": "infinity-noir-sahara", "n": "Infinity Noir Sahara 12 mm", "c": "Superficies", "k": "sim"}, {"id": "infinity-andromeda", "n": "Infinity Andromeda OC 12 mm", "c": "Superficies", "k": "sim"}, {"id": "infinity-pietra-grey", "n": "Infinity Pietra Grey 6 mm", "c": "Superficies", "k": "foto"}, {"id": "infinity-atlantis-grey", "n": "Infinity Atlantis Grey SE 12 mm", "c": "Superficies", "k": "foto"}, {"id": "infinity-thunderstorm", "n": "Infinity Thunderstorm 12 mm", "c": "Superficies", "k": "foto"}, {"id": "infinity-orobico-lux", "n": "Infinity Orobico Lux 12 mm", "c": "Superficies", "k": "sim"}, {"id": "neolith-calacatta-6", "n": "Neolith Calacatta 6 mm", "c": "Superficies", "k": "foto"}, {"id": "neolith-calatorao", "n": "Neolith Calatorao 12 mm", "c": "Superficies", "k": "sim"}, {"id": "neolith-calacatta-12", "n": "Neolith Calacatta 12 mm", "c": "Superficies", "k": "foto"}, {"id": "terrazo-new-york", "n": "Terrazo New York", "c": "Superficies", "k": "sim"}];
+const CATS = ["Mármoles", "Granitos", "Superficies"];
+const CAT_TEXT = {
+  "Mármoles": "Piedra natural calcárea. Pulida, con vetas únicas en cada placa.",
+  "Granitos": "Piedra natural muy dura, resistente al calor y al rayado.",
+  "Superficies": "Cuarzo, porcelánico y piedra sinterizada: colores parejos y muy baja porosidad."
+};
+const CARE = {
+  "Mármoles": "Limpiar con paño húmedo y jabón neutro. Evitar limón, vinagre y lavandina, que opacan el lustre.",
+  "Granitos": "Limpiar con paño húmedo y jabón neutro. Conviene impermeabilizar una vez al año.",
+  "Superficies": "Limpiar con paño húmedo y jabón neutro. No necesitan sellado."
+};
+const view = document.getElementById("view");
+const allLink = document.getElementById("allLink");
+const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+function renderIndex() {
+  allLink.hidden = true;
+  document.title = "Muestrario SYMAR";
+  let h = `<p class="intro">Elegí un material para ver la placa y cómo queda colocada en una mesada. Todos los colores se cortan a medida en nuestro taller.</p>`;
+  for (const c of CATS) {
+    const items = MATS.filter(m => m.c === c);
+    h += `<section class="cat" aria-labelledby="h-${c}"><h2 id="h-${c}">${c} <small>${items.length} colores</small></h2><div class="grid">`;
+    for (const m of items) h += `<a class="card" href="#${m.id}"><img src="img/${m.id}-mini.jpg" alt="" loading="lazy" width="300" height="300"><span>${esc(m.n)}</span></a>`;
+    h += `</div></section>`;
+  }
+  view.innerHTML = h;
+}
+
+function renderMat(m) {
+  allLink.hidden = false;
+  document.title = m.n + " · SYMAR";
+  const list = MATS.filter(x => x.c === m.c), i = list.indexOf(m);
+  const prev = list[i - 1], next = list[i + 1];
+  const mesadaCap = m.k === "foto"
+    ? "Foto de una cocina terminada con este material. Es de referencia: no es una obra de SYMAR."
+    : "Simulación hecha con la foto real de la placa, para que veas cómo luce colocada.";
+  view.innerHTML = `<article class="ficha" style="display:flex;flex-direction:column;gap:22px">
+    <div><div class="eyebrow">${m.c}</div><h1>${esc(m.n)}</h1></div>
+    <div class="photos">
+      <figure><button class="ph" type="button" data-src="img/${m.id}-placa.jpg" aria-label="Ampliar foto de la placa"><img src="img/${m.id}-placa.jpg" alt="Placa de ${esc(m.n)}"></button>
+        <figcaption><strong>La placa</strong><span>El color y el veteado varían de una placa a otra, como en toda piedra natural.</span></figcaption></figure>
+      <figure><button class="ph" type="button" data-src="img/${m.id}-mesada.jpg" aria-label="Ampliar foto de la mesada"><img src="img/${m.id}-mesada.jpg" alt="Mesada de ${esc(m.n)}"></button>
+        <figcaption><strong>Así queda en una mesada</strong><span>${mesadaCap}</span></figcaption></figure>
+    </div>
+    <div class="notes">
+      <div class="note"><b>Espesores</b>${m.c === "Superficies" ? "Según la línea: 6 mm, 12 mm o 2 cm." : "2 cm, 2 ½ cm o 3 cm, según disponibilidad."}</div>
+      <div class="note"><b>Cuidados</b>${CARE[m.c]}</div>
+      <div class="note"><b>Antes de decidir</b>Pasá por el local a ver la placa real que se va a usar en tu mesada.</div>
+    </div>
+    <nav class="pager" aria-label="Otros materiales">
+      ${prev ? `<a href="#${prev.id}">← ${esc(prev.n)}</a>` : ""}
+      ${next ? `<a class="next" href="#${next.id}">${esc(next.n)} →</a>` : ""}
+    </nav>
+  </article>`;
+}
+
+function route() {
+  const id = decodeURIComponent(location.hash.slice(1));
+  const m = MATS.find(x => x.id === id);
+  m ? renderMat(m) : renderIndex();
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", route);
+route();
+
+const dlg = document.getElementById("viewer"), dImg = document.getElementById("viewerImg");
+view.addEventListener("click", e => {
+  const b = e.target.closest(".ph"); if (!b) return;
+  dImg.src = b.dataset.src; dImg.alt = b.querySelector("img").alt;
+  if (dlg.showModal) dlg.showModal();
+});
+document.getElementById("closeViewer").addEventListener("click", () => dlg.close());
+dlg.addEventListener("click", e => { if (e.target === dlg || e.target === dImg) dlg.close(); });
+</script>
+
+</body>
+</html>
